@@ -12,11 +12,11 @@ from pyecharts import options as opts
 from pyecharts.charts import Map
 
 #自定义
-file_path = r"file path" #Enter the Excel file path
-sheet_name = "sheet 1" #Enter the worksheet name
-province_column = "province column name" #Enter the province column header
-amount_column = "amount column name" #Enter the amount column header
-output_file = "travel_expense_map.html"# Set the output HTML file name
+file_path = r"D:\Users\HP\Desktop\国外\GitHub\sample data.xlsx" #Enter the Excel file path
+sheet_name = "Expense" #Enter the worksheet name
+province_column = "Province" #Enter the province column header
+amount_column = "Amount" #Enter the amount column header
+output_file = "Expense_map.html"# Set the output HTML file name
 map_title = "Travel Expense Distribution by Province"
 data_source = "Excel Dataset"
 unit_divisor = 10000 #Convert amounts from CNY to 10,000 CNY
@@ -33,7 +33,8 @@ province_mapping = {
     '福建': '福建省', '安徽': '安徽省', '甘肃': '甘肃省', '广西': '广西壮族自治区',
     '宁夏': '宁夏回族自治区', '天津': '天津市', '内蒙古': '内蒙古自治区',
     '辽宁': '辽宁省', '江西': '江西省', '青海': '青海省', '贵州': '贵州省',
-    '黑龙江': '黑龙江省', '吉林': '吉林省', '西藏': '西藏自治区', '海南': '海南省'
+    '黑龙江': '黑龙江省', '吉林': '吉林省', '西藏': '西藏自治区', '海南': '海南省', 
+    '台湾': '台湾省','香港': '香港特别行政区','澳门': '澳门特别行政区'
 }
 
 # 将省份简称转换为全称
@@ -75,6 +76,13 @@ for province in standard_provinces:
 
 # 转换为DataFrame以便后续处理
 province_df = pd.DataFrame(province_data)
+
+# 重新排名
+province_df = province_df.sort_values(
+    '费用(万)', ascending=False
+).reset_index(drop=True)
+province_df['排名'] = province_df.index + 1
+
 # 准备地图数据
 data = list(zip(province_df['省份'], province_df['费用(万)']))
 # 改进的颜色映射函数，使用省份名称查找排名
