@@ -11,7 +11,7 @@ import pandas as pd
 from pyecharts import options as opts
 from pyecharts.charts import Map
 
-#自定义
+#User Configuration(自定义)
 file_path = r"D:\Users\HP\Desktop\国外\GitHub\sample data.xlsx" #Enter the Excel file path
 sheet_name = "Expense" #Enter the worksheet name
 province_column = "Province" #Enter the province column header
