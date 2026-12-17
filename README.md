@@ -21,6 +21,7 @@ The script processes Excel data and generates an interactive HTML map to display
 - Pandas
 - Pyecharts
 - Pathlib
+- openpyxl
 
 ## How to Use
 
