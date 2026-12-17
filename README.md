@@ -56,6 +56,14 @@ The script processes Excel data and generates an interactive HTML map to display
 | data_source | 数据来源描述 |
 | unit_divisor | 单位换算系数 |
 
+## Sample Data
+
+The sample dataset contains randomly generated travel
+expense data for 34 provincial-level regions in China.
+
+All values are synthetic and are provided solely for
+testing purposes. No actual corporate data is included.
+
 ## Data Privacy
 
 Original corporate data is not included in this repository.
